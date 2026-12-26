@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>SpliceDeck</title>
+<style>/*STYLE*/</style>
+</head><body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#ff924c"/><path d="M7 14v4m4.5-8v12M16 7v18m4.5-13v8M25 14.5v3" stroke="#1c1818" stroke-width="3" stroke-linecap="round"/></svg>SpliceDeck</div>
+  <i class="line"></i><div id="name">Untitled session</div><span id="dirty" hidden title="Unsaved changes"></span>
+  <div class="grow"></div>
+  <button id="new" class="fileAction" title="New session (Ctrl+N)" data-icon="plus"><span>New</span></button>
+  <button id="open" class="fileAction" title="Open project or WAV (Ctrl+O)" data-icon="folder"><span>Open</span></button>
+  <button id="save" class="fileAction" title="Save project with original takes and undo history (Ctrl+S)" data-icon="save"><span>Save project</span></button>
+  <div id="scope" role="group" aria-label="Export range">
+    <button id="exportAll" title="Export the entire timeline" aria-pressed="true">Timeline</button>
+    <button id="exportSel" title="Export only the highlighted audio" aria-pressed="false">Selection</button>
+  </div>
+  <div class="export"><button id="export" data-icon="export" title="Export audio (Ctrl+E)"><span id="exportLabel">Export WAV</span></button><button id="options" title="Choose export format" aria-haspopup="menu" aria-expanded="false" data-icon="down"></button>
+    <div id="menu" class="pop" role="menu" aria-label="Export format" hidden>
+      <div class="label">Export format</div>
+      <button id="choose-wav" role="menuitemradio"><span>WAV<small id="summary-wav"></small></span><i data-icon="check"></i></button>
+      <button id="choose-mp3" role="menuitemradio"><span>MP3<small id="summary-mp3"></small></span><i data-icon="check"></i></button>
+      <button id="choose-flac" role="menuitemradio"><span>FLAC<small id="summary-flac"></small></span><i data-icon="check"></i></button>
+    </div>
+  </div>
+  <button id="settings" data-icon="gear" aria-haspopup="dialog" title="Settings"></button>
+</header>
+<main>
+  <section id="strip" class="card">
+    <div class="src">
+      <div class="sourceHeading">
+        <div class="label">Audio source</div>
+        <div id="sourceMode" role="group" aria-label="Recording source type">
+          <button id="appMode" data-icon="app" aria-pressed="true" title="Capture a running app">App</button>
+          <button id="inputMode" data-icon="mic" aria-pressed="false" title="Capture a Windows audio input">Input</button>
+        </div>
+      </div>
+      <div class="row"><button id="pick" aria-haspopup="listbox" aria-expanded="false">
+        <span id="srcIcon" data-icon="app"></span><span id="srcName">Select running app</span><span id="active" hidden></span><span data-icon="down"></span>
+      </button><button id="refresh" class="boxed" title="Refresh running apps" data-icon="refresh"></button></div>
+      <div id="picker" class="pop" hidden>
+        <div class="row search"><span data-icon="search"></span><input id="filter" placeholder="Search apps or window titles" spellcheck="false"><button title="Refresh" id="again" data-icon="refresh"></button></div>
+        <div id="apps" role="listbox" aria-label="Running apps"></div>
+        <div id="sourceFoot" class="foot">Includes child processes and all tabs in the selected browser.</div>
+      </div>
+    </div>
+    <i class="line"></i>
+    <div id="signal">
+      <div class="row">
+        <span class="label">Levels</span>
+        <button id="test" data-icon="levels" title="Hold to test levels without recording" aria-pressed="false"><span id="testLabel">Test levels</span></button>
+        <div class="grow"></div><span id="peak">−∞ dB</span>
+      </div>
+      <div id="meters">
+        <div class="meter"><b>L</b><div><i></i></div></div>
+        <div class="meter"><b>R</b><div><i></i></div></div>
+        <div id="triggerMark" hidden></div>
+      </div>
+      <div class="scale"><span>−60</span><span>−48</span><span>−36</span><span>−24</span><span>−12</span><span>0</span></div>
+    </div>
+    <i class="line"></i>
+    <div class="format"><span class="label">Capture</span><div>48 kHz <span> / </span> 16-bit</div><small data-icon="stereo">Stereo PCM</small></div>
+  </section>
+  <section id="editor" class="card">
+    <div class="toolbar row">
+      <button id="undo" title="Undo (Ctrl+Z)" data-icon="undo"></button>
+      <button id="redo" title="Redo (Ctrl+Y)" data-icon="redo"></button><i class="line"></i>
+      <button id="split" data-icon="split" title="Split at the playhead, including during playback (S or C)" aria-keyshortcuts="S C">Split <kbd>C</kbd></button>
+      <button id="cut" data-icon="cut" title="Remove selection and close gap (Delete)">Ripple cut</button>
+      <button id="trim" data-icon="trim" title="Keep only the selection (T)">Trim</button>
+      <button id="roll" data-icon="roll" title="Drag a cut between clips to move both edges (R)">Roll</button>
+      <div class="grow"></div>
+      <button id="minus" data-icon="minus" title="Zoom out (−)"></button>
+      <input type="range" id="zoom" min="0" max="1000" value="0" aria-label="Timeline zoom">
+      <button id="plus" data-icon="plus" title="Zoom in (+)"></button>
+      <button id="fit" data-icon="fit" title="Fit the timeline (F)">Fit</button>
+    </div>
+    <div id="view">
+      <canvas id="wave" aria-label="Stereo waveform. Click to seek or drag to select a range."></canvas>
+      <div id="head"></div>
+      <div id="empty">
+        <div id="glyph" data-icon="wave"></div><strong id="guide">Select an app to start recording</strong>
+        <span id="guide2">Choose a running app above, then press Record.</span>
+      </div>
+      <div id="bubble" hidden></div>
+    </div>
+    <div id="overview"><canvas id="mini" title="Orange lines mark cuts. Drag the highlighted view to pan or scroll to zoom."></canvas></div>
+    <div id="readout" class="row">
+      <span class="label">Selection</span><span id="start">00:00.000</span><span data-icon="arrow"></span><span id="end">00:00.000</span>
+      <i class="line"></i><span data-icon="timer"></span><span id="length">00:00.000</span>
+      <button id="clear" title="Clear selection (Esc)" data-icon="close"></button>
+      <div class="grow"></div><span id="count">0 clips</span>
+    </div>
+  </section>
+  <section id="transport" class="row">
+    <div id="timing">
+      <div class="row"><span id="status">Ready</span><span class="grow"></span></div>
+      <div><span id="time">00:00.000</span><span class="duration"> / <span id="total">00:00.000</span></span></div>
+    </div>
+    <div class="row controls">
+      <button id="home" data-icon="home" title="Go to start (Home)"></button>
+      <button id="play" data-icon="play" title="Play / Pause (Space)"></button>
+      <button id="stop" data-icon="stop" title="Stop (K)"></button>
+      <button id="last" data-icon="last" title="Go to end (End)"></button>
+      <button id="loop" data-icon="loop" title="Loop selection or timeline (L)"></button>
+    </div>
+    <div class="right">
+      <div class="row speedControl">
+        <button id="speed" role="slider" aria-label="Playback speed" aria-valuemin="25" aria-valuemax="200" aria-valuenow="100" title="Drag vertically or scroll to change playback speed. Double-click to reset."><i></i></button>
+        <div><div class="label">Speed</div><output id="speedValue" for="speed">1.00×</output></div>
+        <button id="resetSpeed" data-icon="reset" title="Reset playback speed to 1×"></button>
+      </div>
+      <button id="record" title="Record from selected app (Ctrl+R)"><i></i><span>Record</span></button>
+      <div class="autoControls" role="group" aria-label="Automatic recording">
+        <button id="autoRecord" aria-pressed="false"><i aria-hidden="true"></i>Auto Record</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="row"><span id="tip">Only the selected app and its child processes are recorded.</span><div class="grow"></div><button id="keys" data-icon="keys">Shortcuts</button></footer>
+<div id="toast" hidden role="status"><span></span><button data-icon="close" title="Dismiss"></button></div>
+<dialog id="help">
+  <div class="row"><h2>Keyboard shortcuts</h2><div class="grow"></div><button data-icon="close" title="Close"></button></div>
+  <div id="shortcuts"></div>
+  <p>Drag across a waveform to select. Double-click a clip to select it. Drag a clip’s top edge to trim or restore audio. Shift-drag a cut to move it without changing the timeline length.</p>
+</dialog>
+<dialog id="confirm">
+  <h2>Save this session?</h2><p>Save a project to keep your edits, undo history and original takes, including deleted takes you can restore. Discarding closes this session without saving your changes.</p>
+  <div class="row"><button id="discard">Discard</button><div class="grow"></div><button id="cancel" class="boxed">Cancel</button><button id="keep" class="primary">Save project</button></div>
+</dialog>
+<dialog id="preferences" aria-labelledby="settingsTitle">
+  <form id="prefForm">
+    <div class="row"><h2 id="settingsTitle">Settings</h2><div class="grow"></div><button type="button" id="closePrefs" data-icon="close" title="Close settings"></button></div>
+    <div class="label prefHeading">Export settings</div>
+    <div class="profileGrid">
+      <span></span><span>Sample rate</span><span>Channels</span><span>Encoding</span>
+      <strong>WAV</strong><select id="wavRate" aria-label="WAV sample rate"></select><select id="wavChannels" aria-label="WAV channels"></select><select id="wavBits" aria-label="WAV bit depth"></select>
+      <strong>MP3</strong><select id="mp3Rate" aria-label="MP3 sample rate"></select><select id="mp3Channels" aria-label="MP3 channels"></select><select id="mp3Bitrate" aria-label="MP3 bitrate"></select>
+      <strong>FLAC</strong><select id="flacRate" aria-label="FLAC sample rate"></select><select id="flacChannels" aria-label="FLAC channels"></select><select id="flacCompression" aria-label="FLAC compression level"></select>
+    </div>
+    <p>FLAC is lossless at every level. Higher levels take longer to encode and can make smaller files.</p>
+    <div class="prefHeading label">Recording and playback</div>
+    <div class="row delayRow"><label for="threshold">Audio threshold</label><input id="threshold" type="range" min="-90" max="-12" step="1" value="-48"><output id="thresholdLabel" for="threshold">-48 dB</output></div>
+    <div class="row silenceRow">
+      <label for="silenceSeconds">Auto Stop after</label>
+      <input id="silenceSeconds" type="number" required min="0.1" max="300" step="0.1" value="2" aria-describedby="silenceUnit">
+      <span id="silenceUnit">seconds below the threshold</span>
+    </div>
+    <div class="row silenceRow trimRow" role="group" aria-labelledby="trimLabel">
+      <span id="trimLabel">Leave silence</span>
+      <label for="leadSeconds">Start</label>
+      <input id="leadSeconds" type="number" required min="0" max="10" step="0.001" value="0" aria-label="Silence at start in seconds" aria-describedby="trimHelp">
+      <span>s</span>
+      <label for="tailSeconds">End</label>
+      <input id="tailSeconds" type="number" required min="0" max="2" step="0.001" value="0" aria-label="Silence at end in seconds" aria-describedby="trimHelp">
+      <span>s</span>
+    </div>
+    <p id="trimHelp">Auto Record keeps up to 10 s before the first sound. Set either end to 0 to trim it fully.</p>
+    <div class="row delayRow"><label for="delay">Extra playhead delay</label><input id="delay" type="range" min="0" max="500" step="5" value="0"><output id="delayLabel" for="delay">0 ms</output></div>
+    <p>Start at 0 ms. If the line leads the sound on Bluetooth, increase the delay.</p>
+    <div id="prefsError" role="alert" hidden></div>
+    <div class="row prefActions"><button type="button" id="restoreDefaults">Restore defaults</button><div class="grow"></div><button type="button" class="boxed" id="cancelPrefs">Cancel</button><button class="primary" id="applyPrefs" type="submit">Save settings</button></div>
+  </form>
+</dialog>
+<script>/*PREFS*/</script><script>/*MODEL*/</script><script>/*APP*/</script>
+</body></html>
