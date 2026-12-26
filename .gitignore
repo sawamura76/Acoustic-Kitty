@@ -1,0 +1,17 @@
+/target
+*.exe
+*.zip
+*.sdeck
+*.wav
+*.mp3
+*.flac
+*.pcm
+*.tmp
+*.log
+settings.json
+.env
+.env.*
+.vs/
+.idea/
+node_modules/
+Thumbs.db
