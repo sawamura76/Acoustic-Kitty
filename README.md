@@ -4,6 +4,8 @@
 
 Capture a sound from a running app, append a microphone take, and cut both on the same timeline. SpliceDeck saves the original audio and edit history together so you can reopen the project on another computer.
 
+![SpliceDeck showing three stereo clips with a 2.8-second selection in the Harbor Horn clip](docs/splicedeck-editor.jpg)
+
 **Version 1.7** · Windows 11 x64 · 48 kHz stereo capture
 
 [User guide](docs/USER-GUIDE.md) · [Keyboard shortcuts](docs/USER-GUIDE.md#shortcuts) · [Build from source](docs/BUILD.md) · [Project format](docs/PROJECT-FORMAT.md) · [Release notes](CHANGELOG.md)
