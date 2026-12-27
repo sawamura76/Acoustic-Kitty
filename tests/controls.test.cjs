@@ -5,6 +5,56 @@ const {editor} = require('./editor.cjs');
 const noop=()=>{};
 const pointer={button:0,pointerId:13,isPrimary:true,preventDefault:noop};
 const key={key:' ',preventDefault:noop,stopPropagation:noop};
+
+test('Credits and GitHub preserve pending settings and never submit the form',async()=>{
+    const requests=[];
+    let finish;
+    const {nodes,run}=await editor({},(msg,reply)=>{
+        if(msg.op==='list')return false;
+        requests.push(msg);finish=reply;return true;
+    });
+    nodes.settings.onclick();
+    nodes.leadSeconds.value='0.125';
+    nodes.showCredits.onclick();
+    assert.equal(nodes.credits.open,true);
+    nodes.closeCredits.onclick();
+    assert.equal(nodes.credits.open,false);
+    assert.equal(requests.length,0);
+    const open=nodes.github.onclick();
+    assert.equal(nodes.github.disabled,true);
+    await nodes.github.onclick();
+    assert.equal(requests.length,1);
+    assert.deepEqual(requests[0],{seq:requests[0].seq,op:'github'});
+    finish(null);
+    await open;
+    assert.equal(nodes.github.disabled,false);
+    assert.equal(nodes.githubError.hidden,true);
+    assert.equal(nodes.preferences.open,true);
+    assert.equal(nodes.leadSeconds.value,'0.125');
+    assert.equal(run('prefs.leadMs'),0);
+    nodes.cancelPrefs.onclick();
+    nodes.settings.onclick();
+    assert.equal(nodes.leadSeconds.value,'0');
+});
+
+test('a failed browser launch leaves a readable fallback and allows retry',async()=>{
+    let failed=true;
+    const {nodes,run}=await editor({},(msg,reply)=>{
+        if(msg.op!=='github')return false;
+        if(failed)run('window.deliver('+JSON.stringify({seq:msg.seq,error:'Visit the project URL'})+')');
+        else reply(null);
+        return true;
+    });
+    nodes.settings.onclick();
+    await nodes.github.onclick();
+    assert.equal(nodes.githubError.hidden,false);
+    assert.equal(nodes.githubError.textContent,'Visit the project URL');
+    assert.equal(nodes.preferences.open,true);
+    failed=false;
+    await nodes.github.onclick();
+    assert.equal(nodes.githubError.hidden,true);
+});
+
 function testingSource(){
     const log=[];
     let finish;
