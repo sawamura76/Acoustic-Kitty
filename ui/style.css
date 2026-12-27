@@ -190,7 +190,10 @@ dialog::backdrop{background:#07090b99}
 h2{margin:0;font-size:19px;font-weight:620}
 dialog p{font-size:14px;line-height:1.55;color:#bdc2ca;margin:12px 0 24px}
 dialog .row{gap:6px}
-#preferences{width:570px;padding:19px 24px 22px}
+#preferences{width:570px;padding:19px 24px 12px;max-height:calc(100vh - 24px)}
+#preferences[open]{display:flex;flex-direction:column}
+#preferences>.row{flex:none}
+#prefForm{overflow-y:auto;margin:0 -6px;padding:0 6px;scrollbar-width:thin}
 #preferences p{font-size:12px;margin:9px 0 0;color:#b1b6bf;line-height:1.45}
 .prefHeading{margin:16px 0 12px;padding-top:14px;border-top:1px solid #393d42}
 .profileGrid{display:grid;align-items:center;grid-template-columns:64px repeat(3,1fr);gap:9px 12px}
@@ -214,6 +217,20 @@ dialog .row{gap:6px}
 #prefsError{color:#ff928a;font-size:13px;margin-top:8px}
 .prefActions{margin-top:18px}
 #restoreDefaults{font-weight:500;color:#c0c6ce}
+.prefFooter{border-top:1px solid #393d42;margin-top:16px;padding-top:9px;color:#b1b6bf;font-size:12px}
+.prefFooter strong{color:#e7eaed;font-weight:600}
+.prefFooter button{min-height:28px;padding:0 7px;color:var(--acc);gap:2px;font-size:13px}
+.prefFooter button:enabled:hover{background:#ff924c18;color:#ffb681}
+.prefFooter button svg{width:14px;height:14px}
+#githubError{color:#ffb399;font-size:12px;user-select:text;margin-top:6px}
+#credits{width:410px;padding:18px 22px 22px}
+#credits .creditBrand{gap:12px;margin:20px 0;font-size:13px;color:#c4c9d0;line-height:1.6}
+.creditBrand strong{font-size:17px;color:var(--text);font-weight:650}
+.creditBrand [data-icon]{background:var(--acc);color:#24180f;border-radius:10px;padding:7px}
+.creditBrand svg{width:30px;height:30px}
+#credits dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:13px;margin:0;padding-top:16px;border-top:1px solid #393d42}
+#credits dt{color:#b1b6bf}
+#credits dd{margin:0}
 #help{width:670px}
 #help p{margin:18px 0 0;font-size:13px}
 #shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:11px 28px;margin-top:20px;font-size:13px}
@@ -253,14 +270,15 @@ kbd{background:#34373c;font:12px var(--mono);padding:4px 7px;color:#d7dbe0;borde
     #timing.hours .duration{font-size:11px}
 }
 @media(max-height:640px){
-    #preferences{padding:13px 22px 16px}
+    #preferences{padding:11px 22px 8px}
     .prefHeading{margin:11px 0 9px;padding-top:10px}
     #preferences p{margin-top:6px}
     #preferences p+.delayRow{margin-top:8px}
     #preferences .silenceRow{margin-top:6px}
     .profileGrid{row-gap:6px}
     .profileGrid select{padding-block:4px}
-    .prefActions{margin-top:14px}
+    .prefActions{margin-top:10px}
+    .prefFooter{margin-top:10px;padding-top:5px}
     header{height:54px}main{padding-top:12px;gap:10px}#strip{padding-top:10px;padding-bottom:10px}
     .toolbar{height:44px}#overview{height:30px}#readout{height:32px}#transport{min-height:54px;margin-bottom:10px}
     #glyph{width:38px;height:38px;border-radius:11px}#glyph svg{width:23px}footer{min-height:31px}

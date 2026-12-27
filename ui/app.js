@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const icons = {
+    external:'M7 17 18 6M7 6h11v11',
     reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
     gear:'M10 2h4l.5 2.5 2.1 1.2 2.4-.8 2 3.5-1.9 1.7v3.8l1.9 1.7-2 3.5-2.4-.8-2.1 1.2L14 22h-4l-.5-2.5-2.1-1.2-2.4.8-2-3.5 1.9-1.7v-3.8L3 8.4l2-3.5 2.4.8 2.1-1.2ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z',
     levels:'M4 19v-6M8 19V8M12 19V4M16 19v-9M20 19v-4',
@@ -275,8 +276,19 @@ function fillPrefs(values){
 }
 $('settings').onclick=()=>{
     if(busy())return;
-    closePop();fillPrefs(prefs);$('preferences').showModal();
+    closePop();fillPrefs(prefs);$('githubError').hidden=true;
+    $('preferences').showModal();$('prefForm').scrollTop=0;
 };
+$('github').onclick=async()=>{
+    if($('github').disabled)return;
+    $('githubError').hidden=true;
+    enabled('github',false);
+    try{await call('github');}
+    catch(err){set('githubError',err.message);$('githubError').hidden=false;}
+    finally{enabled('github',true);}
+};
+$('showCredits').onclick=()=>$('credits').showModal();
+$('closeCredits').onclick=()=>$('credits').close();
 $('closePrefs').onclick=$('cancelPrefs').onclick=()=>$('preferences').close();
 $('restoreDefaults').onclick=()=>fillPrefs(defaultPrefs());
 $('prefForm').onsubmit=async e=>{
@@ -840,7 +852,7 @@ async function changeSession(op){
     }
     if(!idle()||$('confirm').open)return;
     if(drag)cancelDrag();
-    closePop();$('help').close();$('preferences').close();
+    closePop();$('help').close();$('credits').close();$('preferences').close();
     if(!await askSave())return;
     if(op==='exit'){send('exit');return;}
     mode='file';render();

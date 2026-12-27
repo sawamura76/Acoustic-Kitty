@@ -131,8 +131,8 @@
   <div class="row"><button id="discard">Discard</button><div class="grow"></div><button id="cancel" class="boxed">Cancel</button><button id="keep" class="primary">Save project</button></div>
 </dialog>
 <dialog id="preferences" aria-labelledby="settingsTitle">
+  <div class="row"><h2 id="settingsTitle">Settings</h2><div class="grow"></div><button type="button" id="closePrefs" data-icon="close" title="Close settings"></button></div>
   <form id="prefForm">
-    <div class="row"><h2 id="settingsTitle">Settings</h2><div class="grow"></div><button type="button" id="closePrefs" data-icon="close" title="Close settings"></button></div>
     <div class="label prefHeading">Export settings</div>
     <div class="profileGrid">
       <span></span><span>Sample rate</span><span>Channels</span><span>Encoding</span>
@@ -160,9 +160,30 @@
     <p id="trimHelp">Auto Record keeps up to 10 s before the first sound. Set either end to 0 to trim it fully.</p>
     <div class="row delayRow"><label for="delay">Extra playhead delay</label><input id="delay" type="range" min="0" max="500" step="5" value="0"><output id="delayLabel" for="delay">0 ms</output></div>
     <p>Start at 0 ms. If the line leads the sound on Bluetooth, increase the delay.</p>
-    <div id="prefsError" role="alert" hidden></div>
-    <div class="row prefActions"><button type="button" id="restoreDefaults">Restore defaults</button><div class="grow"></div><button type="button" class="boxed" id="cancelPrefs">Cancel</button><button class="primary" id="applyPrefs" type="submit">Save settings</button></div>
   </form>
+  <div id="prefsError" role="alert" hidden></div>
+  <div class="row prefActions"><button type="button" id="restoreDefaults">Restore defaults</button><div class="grow"></div><button type="button" class="boxed" id="cancelPrefs">Cancel</button><button class="primary" id="applyPrefs" type="submit" form="prefForm">Save settings</button></div>
+  <div class="row prefFooter">
+    <span><strong>SpliceDeck</strong> v{{APP_VERSION}}</span>
+    <span aria-hidden="true">·</span><span>Created by Brian Westgate</span>
+    <div class="grow"></div>
+    <button type="button" id="github" title="Open SpliceDeck on GitHub in your default browser">GitHub<span data-icon="external"></span></button>
+    <button type="button" id="showCredits" aria-haspopup="dialog" aria-controls="credits">Credits</button>
+  </div>
+  <div id="githubError" role="alert" hidden></div>
+</dialog>
+<dialog id="credits" aria-labelledby="creditsTitle">
+  <div class="row"><h2 id="creditsTitle">Credits</h2><div class="grow"></div><button type="button" id="closeCredits" data-icon="close" title="Close credits" autofocus></button></div>
+  <div class="row creditBrand">
+    <span data-icon="wave"></span>
+    <div><strong>SpliceDeck</strong> v{{APP_VERSION}}<br>Created by Brian Westgate</div>
+  </div>
+  <dl>
+    <dt>Application</dt><dd>Rust, Tao and Wry</dd>
+    <dt>Interface</dt><dd>Microsoft Edge WebView2</dd>
+    <dt>Audio</dt><dd>Windows Audio Session API (WASAPI)</dd>
+    <dt>Optional encoder</dt><dd>FFmpeg, installed separately</dd>
+  </dl>
 </dialog>
 <script>/*PREFS*/</script><script>/*MODEL*/</script><script>/*APP*/</script>
 </body></html>
