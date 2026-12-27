@@ -112,11 +112,42 @@ impl Preferences {
     }
 }
 
+// The editor can request this one link, never supply a shell target or arguments.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct GitHubLink {}
+
+impl GitHubLink {
+    fn open(self) -> Result<Value> {
+        use windows::{
+            Win32::UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL},
+            core::{HSTRING, w},
+        };
+        const URL: &str = "https://github.com/sawamura76/SpliceDeck";
+        let result = unsafe {
+            ShellExecuteW(
+                None,
+                w!("open"),
+                &HSTRING::from(URL),
+                None,
+                None,
+                SW_SHOWNORMAL,
+            )
+        };
+        ensure!(
+            result.0 as isize > 32,
+            "Could not open the default browser. Visit {URL}"
+        );
+        Ok(Value::Null)
+    }
+}
+
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "lowercase")]
 enum Command {
     List,
     Inputs,
+    GitHub(GitHubLink),
     New,
     Open,
     Settings {
@@ -457,6 +488,7 @@ fn start() -> Result<()> {
             .join("WebView");
     let mut context = WebContext::new(Some(path));
     let html = include_str!("../ui/index.html")
+        .replace("{{APP_VERSION}}", env!("CARGO_PKG_VERSION"))
         .replace(
             "/*PREFS*/",
             &format!(
@@ -484,6 +516,7 @@ fn start() -> Result<()> {
             };
             let seq = req.seq;
             match req.command {
+                Command::GitHub(link) => reply(&proxy, seq, link.open()),
                 Command::List => {
                     let p = proxy.clone();
                     thread::spawn(move || reply(&p, seq, sources::list().map(|v| json!(v))));
@@ -561,6 +594,21 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn github_command_takes_no_destination_or_arguments() -> Result<()> {
+        let request = json!({"op":"github","seq":7});
+        assert!(matches!(
+            serde_json::from_value::<Request>(request.clone())?.command,
+            Command::GitHub(_)
+        ));
+        for key in ["url", "file", "args"] {
+            let mut extra = request.clone();
+            extra[key] = json!("unexpected");
+            assert!(serde_json::from_value::<Request>(extra).is_err());
+        }
+        Ok(())
+    }
 
     #[test]
     fn detail_reads_alongside_playback_and_skips_session_replacement() -> Result<()> {
