@@ -4,6 +4,12 @@
 
 An app and audio input recorder with a stereo waveform editor for Windows 11 x64. Unzip the package and double-click **SpliceDeck.exe**. The interface is built into the executable. It uses the Microsoft Edge WebView2 Runtime and the Windows Audio service.
 
+## Find the project and credits
+
+Open the **Settings** gear in the upper right. The footer shows the installed version and creator, Brian Westgate. Choose **GitHub** to open the [SpliceDeck repository](https://github.com/sawamura76/SpliceDeck) in your default browser. If Windows cannot launch it, copy the address shown in the footer.
+
+Choose **Credits** to see the tools behind SpliceDeck, even offline. Press **Esc** or click the close button to return to Settings. Neither action saves or discards your pending changes.
+
 ## Choose your source
 
 Use **App** or **Input** above the source picker. SpliceDeck remembers one selection for each mode while the window is open. The refresh button updates the current list.
