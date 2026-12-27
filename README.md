@@ -6,7 +6,7 @@ Capture a sound from a running app, append a microphone take, and cut both on th
 
 ![SpliceDeck showing three stereo clips with a 2.8-second selection in the Harbor Horn clip](docs/splicedeck-editor.jpg)
 
-**Version 1.7** · Windows 11 x64 · 48 kHz stereo capture
+**Version 1.7.1** · Windows 11 x64 · 48 kHz stereo capture
 
 [User guide](docs/USER-GUIDE.md) · [Keyboard shortcuts](docs/USER-GUIDE.md#shortcuts) · [Build from source](docs/BUILD.md) · [Project format](docs/PROJECT-FORMAT.md) · [Release notes](CHANGELOG.md)
 
@@ -48,5 +48,7 @@ SpliceDeck records one source at a time. App capture includes child processes, s
 The editor opens SpliceDeck projects and 48 kHz, 16-bit stereo PCM WAV files. For other export profiles, keep the project for future changes.
 
 ## Feedback
+
+Created by Brian Westgate. Open **Settings** to check the installed version, view **Credits** or return to this repository with **GitHub**.
 
 Use [GitHub Issues](https://github.com/sawamura76/SpliceDeck/issues) to report a problem. Include the app version, Windows version, source type and steps to reproduce it. For playback timing, include the output type, playback speed and delay setting. A short description or a synthetic test case usually suffices. Keep private recordings and projects out of public issues.

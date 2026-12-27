@@ -2,6 +2,12 @@
 
 [Overview](README.md) · [User guide](docs/USER-GUIDE.md)
 
+## 1.7.1
+
+- The bottom of **Settings** shows the installed version and “Created by Brian Westgate.”
+- **GitHub** opens the SpliceDeck repository in your default browser. **Credits** opens in the app and works offline.
+- The footer and save controls stay visible in smaller windows. Opening either link keeps pending settings intact.
+
 ## 1.7.0
 
 - **Auto Record** trims quiet audio before the first threshold crossing on either channel. Set **Leave silence** > **Start** and **End** independently in seconds.
