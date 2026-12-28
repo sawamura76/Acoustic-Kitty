@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
     env, fs,
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::{
         Arc, RwLock, TryLockError,
         atomic::{AtomicBool, AtomicU32, Ordering},
@@ -32,6 +32,14 @@ use tao::{
     window::{Icon, Theme, WindowBuilder},
 };
 use wry::{Rect, WebContext, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
+
+const APP_DIR: &str = "AcousticKitty";
+
+fn local_app_data() -> Result<PathBuf> {
+    Ok(PathBuf::from(
+        env::var_os("LOCALAPPDATA").context("Local app data folder unavailable")?,
+    ))
+}
 
 #[derive(Serialize, Deserialize)]
 struct Preferences {
@@ -87,25 +95,24 @@ impl Preferences {
         }
         Ok(())
     }
-    fn path() -> Result<PathBuf> {
-        Ok(
-            PathBuf::from(
-                env::var_os("LOCALAPPDATA").context("Local app data folder unavailable")?,
-            )
-            .join("SpliceDeck")
-            .join("settings.json"),
-        )
-    }
-    fn load() -> Option<Self> {
-        let prefs: Self = serde_json::from_slice(&fs::read(Self::path().ok()?).ok()?).ok()?;
+    fn load(root: &Path) -> Option<Self> {
+        // Use the previous app's settings only until the first save under the new name.
+        let data = match fs::read(root.join(APP_DIR).join("settings.json")) {
+            Ok(data) => data,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                fs::read(root.join("SpliceDeck").join("settings.json")).ok()?
+            }
+            Err(_) => return None,
+        };
+        let prefs: Self = serde_json::from_slice(&data).ok()?;
         prefs.validate().ok()?;
         Some(prefs)
     }
-    fn store(&self) -> Result<()> {
+    fn store(&self, root: &Path) -> Result<()> {
         self.validate()?;
-        let path = Self::path()?;
-        fs::create_dir_all(path.parent().context("Invalid settings folder")?)?;
-        audio::atomic_file(&path, |out| {
+        let dir = root.join(APP_DIR);
+        fs::create_dir_all(&dir)?;
+        audio::atomic_file(&dir.join("settings.json"), |out| {
             serde_json::to_writer_pretty(out, self)?;
             Ok(())
         })
@@ -123,7 +130,7 @@ impl GitHubLink {
             Win32::UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL},
             core::{HSTRING, w},
         };
-        const URL: &str = "https://github.com/sawamura76/SpliceDeck";
+        const URL: &str = env!("CARGO_PKG_REPOSITORY");
         let result = unsafe {
             ShellExecuteW(
                 None,
@@ -263,7 +270,9 @@ fn run_command(
     let session = &mut *writer;
     match cmd {
         Command::Settings { prefs } => {
-            prefs.store().context("Could not save settings")?;
+            prefs
+                .store(&local_app_data()?)
+                .context("Could not save settings")?;
             Ok(Value::Null)
         }
         Command::New => {
@@ -273,7 +282,7 @@ fn run_command(
         Command::Open => {
             let Some(path) = dialog
                 .set_title("Open a session or a recording")
-                .add_filter("SpliceDeck project or WAV", &["sdeck", "wav"])
+                .add_filter("ACOUSTIC KITTY project or WAV", &["sdeck", "wav"])
                 .pick_file()
             else {
                 return Ok(Value::Null);
@@ -311,7 +320,7 @@ fn run_command(
                 "Incorrect save format"
             );
             let (label, ext) = match preset.as_ref() {
-                None => ("SpliceDeck project", "sdeck"),
+                None => ("ACOUSTIC KITTY project", "sdeck"),
                 Some(p) => {
                     p.validate()?;
                     match p.format.as_str() {
@@ -439,7 +448,7 @@ fn start() -> Result<()> {
     let event_loop = EventLoopBuilder::<Ui>::with_user_event().build();
     let window = Arc::new(
         WindowBuilder::new()
-            .with_title("SpliceDeck")
+            .with_title("ACOUSTIC KITTY")
             .with_theme(Some(Theme::Dark))
             .with_window_icon(Icon::from_resource(32512, None).ok())
             .with_inner_size(LogicalSize::new(1160., 740.))
@@ -482,18 +491,19 @@ fn start() -> Result<()> {
         }
     });
 
-    let path =
-        PathBuf::from(env::var_os("LOCALAPPDATA").context("Local app data folder unavailable")?)
-            .join("SpliceDeck")
-            .join("WebView");
-    let mut context = WebContext::new(Some(path));
+    let root = local_app_data()?;
+    let mut context = WebContext::new(Some(root.join(APP_DIR).join("WebView")));
     let html = include_str!("../ui/index.html")
         .replace("{{APP_VERSION}}", env!("CARGO_PKG_VERSION"))
+        .replace(
+            "{{APP_ICON}}",
+            &STANDARD.encode(include_bytes!("../icon.ico")),
+        )
         .replace(
             "/*PREFS*/",
             &format!(
                 "window.initialPreferences={};",
-                serde_json::to_string(&Preferences::load())?
+                serde_json::to_string(&Preferences::load(&root))?
             ),
         )
         .replace("/*STYLE*/", include_str!("../ui/style.css"))
@@ -560,7 +570,7 @@ fn start() -> Result<()> {
                             &proxy,
                             seq,
                             Err(anyhow::anyhow!(
-                                "The audio worker stopped. Restart SpliceDeck."
+                                "The audio worker stopped. Restart ACOUSTIC KITTY."
                             )),
                         );
                     }
@@ -584,7 +594,7 @@ fn start() -> Result<()> {
 fn main() {
     if let Err(e) = start() {
         rfd::MessageDialog::new()
-            .set_title("SpliceDeck")
+            .set_title("ACOUSTIC KITTY")
             .set_level(rfd::MessageLevel::Error)
             .set_description(format!("{e:#}"))
             .show();
@@ -634,16 +644,51 @@ mod tests {
         Ok(())
     }
 
-    #[test]
-    fn older_settings_keep_their_profiles_and_gain_a_trigger_threshold() -> Result<()> {
+    fn older_settings() -> Value {
         let profile = |format: &str| {
             json!({
                 "format":format, "rate":44100, "channels":1, "bits":24, "bitrate":320, "compression":8
             })
         };
-        let mut prefs: Preferences = serde_json::from_value(json!({
+        json!({
             "format":"flac","delay":95,"wav":profile("wav"),"mp3":profile("mp3"),"flac":profile("flac")
-        }))?;
+        })
+    }
+
+    #[test]
+    fn settings_fall_back_to_splicedeck_but_save_separately() -> Result<()> {
+        let root = env::temp_dir().join(format!(
+            "acoustickitty-settings-{}-{}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        ));
+        fs::create_dir(&root)?;
+        let old = root.join("SpliceDeck");
+        let new = root.join("AcousticKitty");
+        let original = serde_json::to_vec(&older_settings())?;
+        fs::create_dir(&old)?;
+        fs::write(old.join("settings.json"), &original)?;
+        let mut prefs = Preferences::load(&root).context("Missing legacy settings")?;
+        assert_eq!(prefs.delay, 95);
+        assert!(!new.exists());
+        prefs.delay = 120;
+        prefs.store(&root)?;
+        assert_eq!(Preferences::load(&root).unwrap().delay, 120);
+        assert_eq!(fs::read(old.join("settings.json"))?, original);
+        // A damaged new file must not resurrect obsolete settings.
+        fs::write(new.join("settings.json"), b"{")?;
+        assert!(Preferences::load(&root).is_none());
+        for dir in [old, new] {
+            fs::remove_file(dir.join("settings.json"))?;
+            fs::remove_dir(dir)?;
+        }
+        fs::remove_dir(root)?;
+        Ok(())
+    }
+
+    #[test]
+    fn older_settings_keep_their_profiles_and_gain_a_trigger_threshold() -> Result<()> {
+        let mut prefs: Preferences = serde_json::from_value(older_settings())?;
         prefs.validate()?;
         assert_eq!(prefs.threshold, -48);
         assert_eq!(prefs.silence_ms, 2000);

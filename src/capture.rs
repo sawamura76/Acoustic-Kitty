@@ -363,7 +363,7 @@ mod tests {
             |_| panic!("pre-cancelled capture unexpectedly read audio"),
         )?;
         let absent = record(
-            Target::Input("SpliceDeck-invalid-endpoint".into()),
+            Target::Input("AcousticKitty-invalid-endpoint".into()),
             &stop,
             || panic!("no fallback"),
             |_| panic!("no fallback"),

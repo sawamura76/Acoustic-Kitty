@@ -4,7 +4,7 @@ struct Scratch(std::path::PathBuf);
 impl Scratch {
     fn path(ext: &str) -> Self {
         Self(std::env::temp_dir().join(format!(
-            "splicedeck-test-{}-{}.{}",
+            "acoustickitty-test-{}-{}.{}",
             std::process::id(),
             TEMP.fetch_add(1, Ordering::Relaxed),
             ext

@@ -37,7 +37,7 @@ fn executable(name: &str) -> Result<PathBuf> {
         .chain(installed)
         .find(|path| path.is_file())
         .with_context(|| {
-            format!("Cannot find {name}. Place it beside SpliceDeck.exe or install FFmpeg on PATH and restart SpliceDeck.")
+            format!("Cannot find {name}. Place it beside AcousticKitty.exe or install FFmpeg on PATH and restart ACOUSTIC KITTY.")
         })
 }
 
@@ -50,7 +50,7 @@ impl Temporary {
         loop {
             let serial = NEXT_FILE.fetch_add(1, Ordering::Relaxed);
             let candidate = path.with_file_name(format!(
-                ".splicedeck-export-{}-{serial}.tmp",
+                ".acoustickitty-export-{}-{serial}.tmp",
                 std::process::id()
             ));
             match fs::File::create_new(&candidate) {

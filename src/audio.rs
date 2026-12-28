@@ -112,7 +112,7 @@ pub struct Take {
 impl Take {
     pub fn new(id: u32, name: String) -> Result<Self> {
         let path = std::env::temp_dir().join(format!(
-            "SpliceDeck-{}-{}.pcm",
+            "AcousticKitty-{}-{}.pcm",
             std::process::id(),
             TEMP.fetch_add(1, Ordering::Relaxed)
         ));
@@ -408,7 +408,7 @@ impl Session {
         } else {
             ensure!(
                 &header[..4] == b"RIFF" && &header[8..] == b"WAVE",
-                "Choose a SpliceDeck project or 48 kHz stereo PCM WAV file"
+                "Choose an ACOUSTIC KITTY project or 48 kHz stereo PCM WAV file"
             );
             let mut fmt = false;
             let frames = loop {
@@ -425,7 +425,7 @@ impl Session {
                             data[..4] == [1, 0, 2, 0]
                                 && data[4..8] == 48000u32.to_le_bytes()
                                 && data[12..] == [4, 0, 16, 0],
-                            "Open a 48 kHz, 16-bit stereo PCM WAV or a SpliceDeck project"
+                            "Open a 48 kHz, 16-bit stereo PCM WAV or an ACOUSTIC KITTY project"
                         );
                         fmt = true;
                     }
@@ -472,7 +472,7 @@ pub(crate) fn atomic_file(
     write: impl FnOnce(&mut BufWriter<File>) -> Result<()>,
 ) -> Result<()> {
     let temp = dest.with_file_name(format!(
-        ".splicedeck-{}-{}.tmp",
+        ".acoustickitty-{}-{}.tmp",
         std::process::id(),
         TEMP.fetch_add(1, Ordering::Relaxed)
     ));
