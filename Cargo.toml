@@ -1,11 +1,12 @@
 [package]
-name = "splicedeck"
-version = "1.7.1"
+name = "acoustic-kitty"
+version = "1.8.0"
 edition = "2024"
-description = "SpliceDeck audio recorder and waveform editor"
+description = "ACOUSTIC KITTY audio recorder and waveform editor"
+repository = "https://github.com/sawamura76/Acoustic-Kitty"
 
 [[bin]]
-name = "SpliceDeck"
+name = "AcousticKitty"
 path = "src/main.rs"
 
 [dependencies]
@@ -29,7 +30,6 @@ windows = { version = "0.61.3", features = [
 
 [build-dependencies]
 tauri-winres = "0.3.6"
-ico = "0.5.0"
 
 [profile.release]
 strip = "symbols"

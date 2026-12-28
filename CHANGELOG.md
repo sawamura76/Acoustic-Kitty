@@ -1,6 +1,13 @@
-# SpliceDeck release notes
+# ACOUSTIC KITTY release notes
 
 [Overview](README.md) · [User guide](docs/USER-GUIDE.md)
+
+## 1.8.0
+
+- SpliceDeck is now **ACOUSTIC KITTY**. Look for the black cat on a red tile and launch `AcousticKitty.exe`.
+- Existing `.sdeck` projects open with their original audio and saved undo and redo history.
+- The app reads your SpliceDeck settings until you save preferences in ACOUSTIC KITTY. The old settings file stays intact.
+- Clip names keep their first characters when the waveform redraws after an edit, undo or redo.
 
 ## 1.7.1
 

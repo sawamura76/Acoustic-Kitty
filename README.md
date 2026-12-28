@@ -1,18 +1,20 @@
-# <img src="docs/icon.svg" width="32" alt=""> SpliceDeck
+# <img src="docs/icon.svg" width="32" alt=""> ACOUSTIC KITTY
 
 **Record one Windows app or audio input, then edit the take on a stereo waveform.**
 
-Capture a sound from a running app, append a microphone take, and cut both on the same timeline. SpliceDeck saves the original audio and edit history together so you can reopen the project on another computer.
+Capture a sound from a running app, append a microphone take, and cut both on the same timeline. ACOUSTIC KITTY saves the original audio and edit history together so you can reopen the project on another computer.
 
-![SpliceDeck showing three stereo clips with a 2.8-second selection in the Harbor Horn clip](docs/splicedeck-editor.jpg)
+![ACOUSTIC KITTY showing three stereo clips with a 2.8-second selection in the Harbor Horn clip](docs/splicedeck-editor.jpg)
 
-**Version 1.7.1** · Windows 11 x64 · 48 kHz stereo capture
+**Version 1.8.0** · Windows 11 x64 · 48 kHz stereo capture
 
 [User guide](docs/USER-GUIDE.md) · [Keyboard shortcuts](docs/USER-GUIDE.md#shortcuts) · [Build from source](docs/BUILD.md) · [Project format](docs/PROJECT-FORMAT.md) · [Release notes](CHANGELOG.md)
 
 ## Get started
 
-For a packaged build, check [GitHub Releases](https://github.com/sawamura76/SpliceDeck/releases) for **SpliceDeck-Windows.zip**. Extract the ZIP and open **SpliceDeck.exe**. The app uses the Microsoft Edge WebView2 Runtime and Windows Audio. If a package isn't listed yet or you downloaded the source code, follow the [build instructions](docs/BUILD.md).
+[Download Acoustic-Kitty-Windows.zip](https://github.com/sawamura76/Acoustic-Kitty/releases/latest/download/Acoustic-Kitty-Windows.zip), extract it and open **AcousticKitty.exe**. The app uses the Microsoft Edge WebView2 Runtime and Windows Audio. If you downloaded the source code, follow the [build instructions](docs/BUILD.md).
+
+**Upgrading from SpliceDeck?** Open your existing `.sdeck` projects directly. Your saved undo and redo history carries over, and the app reads your previous settings.
 
 1. Choose **App** for a running program or **Input** for a microphone, line input or USB interface.
 2. Hold **Test levels** and check the left and right meters. Release to stop monitoring.
@@ -41,14 +43,14 @@ In **Settings**, adjust **Audio threshold**, **Auto Stop after** and the two **L
 
 ## Before sharing
 
-SpliceDeck records one source at a time. App capture includes child processes, so other tabs in a browser can be audible. Use **Test levels** and mute unrelated tabs first.
+ACOUSTIC KITTY records one source at a time. App capture includes child processes, so other tabs in a browser can be audible. Use **Test levels** and mute unrelated tabs first.
 
 **Project files include original audio**, including trimmed sections and takes recoverable from history. To share just the finished sound, export the intended range and listen to that file before sending it.
 
-The editor opens SpliceDeck projects and 48 kHz, 16-bit stereo PCM WAV files. For other export profiles, keep the project for future changes.
+The editor opens `.sdeck` projects and 48 kHz, 16-bit stereo PCM WAV files. For other export profiles, keep the project for future changes.
 
 ## Feedback
 
 Created by Brian Westgate. Open **Settings** to check the installed version, view **Credits** or return to this repository with **GitHub**.
 
-Use [GitHub Issues](https://github.com/sawamura76/SpliceDeck/issues) to report a problem. Include the app version, Windows version, source type and steps to reproduce it. For playback timing, include the output type, playback speed and delay setting. A short description or a synthetic test case usually suffices. Keep private recordings and projects out of public issues.
+Use [GitHub Issues](https://github.com/sawamura76/Acoustic-Kitty/issues) to report a problem. Include the app version, Windows version, source type and steps to reproduce it. For playback timing, include the output type, playback speed and delay setting. A short description or a synthetic test case usually suffices. Keep private recordings and projects out of public issues.
