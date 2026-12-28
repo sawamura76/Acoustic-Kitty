@@ -1,8 +1,10 @@
-# SpliceDeck project format
+# ACOUSTIC KITTY project format
 
 [Overview](../README.md) · [User guide](USER-GUIDE.md) · [Build and test](BUILD.md)
 
 A `.sdeck` project stores an edit and the source audio needed to reconstruct it. It does not depend on the original app, recording device or imported WAV path. **Projects can include private audio outside the audible edit.** Share an exported selection or timeline when someone only needs the finished sound.
+
+ACOUSTIC KITTY uses the same `.sdeck` format as SpliceDeck. Open existing projects directly to resume editing with their saved history.
 
 ## File layout
 
@@ -28,4 +30,4 @@ For example, a clip with `{"id":1,"a":4800,"b":52800}` plays one second beginnin
 
 Both automatic and manual trims change clip boundaries. The file retains captured pre-trigger audio and trailing silence, as well as any takes referenced only by undo or redo. It cannot recover sound from before the recorder began listening or beyond the buffered lead-in.
 
-Playback speed, the temporary clipboard and the selected capture source are session controls. Export profiles, audio threshold, silence timing and playhead compensation live separately in `%LOCALAPPDATA%\SpliceDeck\settings.json`. The app rebuilds the waveform from the original PCM when it opens a project.
+Playback speed, the temporary clipboard and the selected capture source are session controls. Export profiles, audio threshold, silence timing and playhead compensation live separately in `%LOCALAPPDATA%\AcousticKitty\settings.json`. The app rebuilds the waveform from the original PCM when it opens a project.

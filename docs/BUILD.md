@@ -1,4 +1,4 @@
-# Build and test SpliceDeck
+# Build and test ACOUSTIC KITTY
 
 [Overview](../README.md) · [User guide](USER-GUIDE.md) · [Project format](PROJECT-FORMAT.md)
 
@@ -12,14 +12,14 @@
 
 ## Build
 
-Run the commands from the directory containing `Cargo.toml`. That is the repository root in a checkout and the `source` directory in the Windows ZIP.
+Build the `acoustic-kitty` package from the directory containing `Cargo.toml`. That is the repository root in a checkout and the `source` directory in the Windows ZIP.
 
 ```powershell
 cargo build --locked --release
-.\target\release\SpliceDeck.exe
+.\target\release\AcousticKitty.exe
 ```
 
-The executable embeds the HTML, CSS, JavaScript and icon. It can run outside the source directory. For MP3, FLAC or non-default WAV, place `ffmpeg.exe` beside the executable or in an absolute directory on PATH. SpliceDeck uses the adjacent executable first.
+Keep `icon.ico` beside `build.rs` when building. The executable embeds the HTML, CSS, JavaScript and icon. It can run outside the source directory. For MP3, FLAC or non-default WAV, place `ffmpeg.exe` beside the executable or in an absolute directory on PATH. ACOUSTIC KITTY uses the adjacent executable first.
 
 ### Prepare a build for sharing
 
@@ -28,12 +28,12 @@ Rust can include absolute dependency paths in error messages inside a release ex
 ```powershell
 $env:CARGO_ENCODED_RUSTFLAGS = @(
     "--remap-path-prefix=$env:USERPROFILE=profile"
-    "--remap-path-prefix=$((Get-Location).Path)=SpliceDeck"
+    "--remap-path-prefix=$((Get-Location).Path)=AcousticKitty"
 ) -join [char]31
 cargo build --locked --release
 ```
 
-If you keep Cargo's registry outside your Windows profile, add a mapping for that directory as well. Use the resulting `target\release\SpliceDeck.exe` for the ZIP. Include the README, release notes and `docs` at the top level. Put the Cargo files, `build.rs`, `src`, `ui` and `tests` under `source`. Leave out local settings, audio, projects and the rest of `target`.
+If you keep Cargo's registry outside your Windows profile, add a mapping for that directory as well. Use the resulting `target\release\AcousticKitty.exe` for `Acoustic-Kitty-Windows.zip`. Include the README, release notes and `docs` at the top level. Put the Cargo files, `icon.ico`, `build.rs`, `src`, `ui` and `tests` under `source`. Leave out local settings, audio, projects and the rest of `target`.
 
 ## Test
 
