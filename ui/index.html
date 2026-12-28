@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
-<title>SpliceDeck</title>
-<style>/*STYLE*/</style>
+<title>ACOUSTIC KITTY</title>
+<style>:root{--app-icon:url("data:image/x-icon;base64,{{APP_ICON}}")}/*STYLE*/</style>
 </head><body>
 <header>
-  <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#ff924c"/><path d="M7 14v4m4.5-8v12M16 7v18m4.5-13v8M25 14.5v3" stroke="#1c1818" stroke-width="3" stroke-linecap="round"/></svg>SpliceDeck</div>
+  <div class="brand">ACOUSTIC KITTY</div>
   <i class="line"></i><div id="name">Untitled session</div><span id="dirty" hidden title="Unsaved changes"></span>
   <div class="grow"></div>
   <button id="new" class="fileAction" title="New session (Ctrl+N)" data-icon="plus"><span>New</span></button>
@@ -164,10 +164,10 @@
   <div id="prefsError" role="alert" hidden></div>
   <div class="row prefActions"><button type="button" id="restoreDefaults">Restore defaults</button><div class="grow"></div><button type="button" class="boxed" id="cancelPrefs">Cancel</button><button class="primary" id="applyPrefs" type="submit" form="prefForm">Save settings</button></div>
   <div class="row prefFooter">
-    <span><strong>SpliceDeck</strong> v{{APP_VERSION}}</span>
+    <span><strong>ACOUSTIC KITTY</strong> v{{APP_VERSION}}</span>
     <span aria-hidden="true">·</span><span>Created by Brian Westgate</span>
     <div class="grow"></div>
-    <button type="button" id="github" title="Open SpliceDeck on GitHub in your default browser">GitHub<span data-icon="external"></span></button>
+    <button type="button" id="github" title="Open ACOUSTIC KITTY on GitHub in your default browser">GitHub<span data-icon="external"></span></button>
     <button type="button" id="showCredits" aria-haspopup="dialog" aria-controls="credits">Credits</button>
   </div>
   <div id="githubError" role="alert" hidden></div>
@@ -175,8 +175,7 @@
 <dialog id="credits" aria-labelledby="creditsTitle">
   <div class="row"><h2 id="creditsTitle">Credits</h2><div class="grow"></div><button type="button" id="closeCredits" data-icon="close" title="Close credits" autofocus></button></div>
   <div class="row creditBrand">
-    <span data-icon="wave"></span>
-    <div><strong>SpliceDeck</strong> v{{APP_VERSION}}<br>Created by Brian Westgate</div>
+    <div><strong>ACOUSTIC KITTY</strong> v{{APP_VERSION}}<br>Created by Brian Westgate</div>
   </div>
   <dl>
     <dt>Application</dt><dd>Rust, Tao and Wry</dd>

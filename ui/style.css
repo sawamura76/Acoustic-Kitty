@@ -15,7 +15,8 @@ button:has(>svg:only-child){padding:0 6px}
 button.boxed,#pick{background:#292c30;border:1px solid #40444b}
 button.boxed:hover:enabled,#pick:hover:enabled{background:#313439;border-color:#5b6067}
 header{height:68px;padding:0 24px;gap:4px;background:#1a1b1e;border-bottom:1px solid var(--rule);flex:none}
-.brand{gap:10px;font-size:21px;letter-spacing:-.8px;font-weight:680}
+.brand{flex:none;gap:10px;font-size:17px;letter-spacing:.025em;font-weight:750;white-space:nowrap}
+.brand::before,.creditBrand::before{content:"";width:32px;height:32px;background:var(--app-icon) center/contain no-repeat;flex:none}
 .line{display:block;width:1px;height:21px;background:#393c41;flex:none;margin:0 8px}
 header .line{margin:0 14px;height:24px}
 #name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#afb4bb;font-size:14px;max-width:36vw}
@@ -226,8 +227,7 @@ dialog .row{gap:6px}
 #credits{width:410px;padding:18px 22px 22px}
 #credits .creditBrand{gap:12px;margin:20px 0;font-size:13px;color:#c4c9d0;line-height:1.6}
 .creditBrand strong{font-size:17px;color:var(--text);font-weight:650}
-.creditBrand [data-icon]{background:var(--acc);color:#24180f;border-radius:10px;padding:7px}
-.creditBrand svg{width:30px;height:30px}
+.creditBrand::before{width:44px;height:44px}
 #credits dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:13px;margin:0;padding-top:16px;border-top:1px solid #393d42}
 #credits dt{color:#b1b6bf}
 #credits dd{margin:0}
@@ -253,6 +253,7 @@ kbd{background:#34373c;font:12px var(--mono);padding:4px 7px;color:#d7dbe0;borde
     #export{min-width:122px;padding:0 10px}
 }
 @media(max-width:970px){
+    .brand{font-size:15px;gap:8px}
     #sourceMode button{padding:0 7px}
     header,footer{padding:0 15px}main{padding:13px 15px 0;gap:12px}#strip{gap:18px;padding:13px 16px}
     .controls{gap:4px}.toolbar button{padding:0 7px}.toolbar .line{margin:0 4px}

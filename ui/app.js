@@ -982,7 +982,7 @@ function draw(){
         box(ctx,left,TOP,right-left,BAND,shade);
         if(right-left>40){
             ctx.save();ctx.beginPath();ctx.rect(left+6,TOP,right-left-12,BAND);ctx.clip();
-            ctx.font='600 11px "Segoe UI",sans-serif';ctx.fillStyle=ink;
+            ctx.font='600 11px "Segoe UI",sans-serif';ctx.textAlign='left';ctx.fillStyle=ink;
             ctx.fillText(pad(c.id)+'    '+takes.get(c.id).name,left+12,TOP+16);
             ctx.restore();
         }
