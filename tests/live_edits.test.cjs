@@ -62,6 +62,20 @@ test('C and Split edit without restarting playback and survive a project save wi
     assert.equal(reopened.run('dirty()'),false);
 });
 
+test('clip names stay left-aligned after the channel labels are drawn',async()=>{
+    const {run,nodes}=await playback();
+    const labels=[];
+    const canvas=()=>new Proxy({measureText:()=>({width:40})},{get:(obj,k)=>obj[k]??noop});
+    const main=canvas(),mini=canvas();
+    main.textAlign='left';
+    main.fillText=text=>{if(text.includes('Test source'))labels.push(main.textAlign);};
+    nodes.wave.getContext=()=>main;nodes.mini.getContext=()=>mini;
+    nodes.wave.clientWidth=nodes.mini.clientWidth=1049;
+    nodes.wave.clientHeight=200;nodes.mini.clientHeight=30;
+    run('draw();draw()');
+    assert.deepEqual(labels,['left','left']);
+});
+
 test('C and S work stopped and playing, and the mini timeline shows cuts outside the zoom',async()=>{
     const {run,nodes,events,report,finish,undo}=await playback();
     run('seek(12000)');events.keydown(key);
